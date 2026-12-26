@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIC HACKED | Game</title>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050912;color:white;
+ font-family:Arial,sans-serif;overflow:hidden
+}
+header{
+ padding:20px;display:flex;justify-content:space-between;
+ border-bottom:1px solid #173d68
+}
+.logo{font-size:23px;font-weight:900;color:#29aaff}
+.status{color:#42d9ff;font-size:12px}
+main{padding:22px}
+h1{font-size:34px;margin-bottom:5px}
+p{color:#9bb2cc}
+#game{
+ width:100%;height:42vh;display:block;
+ border:1px solid #168bff;border-radius:14px;
+ background:#071426
+}
+nav{display:flex;gap:10px;margin-top:20px}
+button{
+ flex:1;padding:16px 5px;border:1px solid #168bff;
+ border-radius:9px;background:#0c2340;
+ color:white;font-weight:bold;font-size:13px
+}
+.play{
+ width:100%;margin-top:18px;background:#087cff;
+ border:0;font-size:19px;padding:19px
+}
+footer{text-align:center;color:#647c9c;font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AIC // HACKED</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+<main>
+ <h1>THE BATTLE BEGINS.</h1>
+ <p>Welcome to the AIC battle experience.</p>
+ <canvas id="game"></canvas>
+ <nav>
+  <button onclick="notice('LOCKER')">LOCKER</button>
+  <button onclick="notice('QUESTS')">QUESTS</button>
+  <button onclick="notice('PROFILE')">PROFILE</button>
+ </nav>
+ <button class="play" onclick="notice('PLAY')">▶ PLAY</button>
+ <footer>ACTUAL INTELLIGENCE CORPORATION © 2026</footer>
+</main>
+<script>
+function notice(name){
+ alert(name+" — Coming in the next development stage.");
+}
+const canvas=document.getElementById("game");
+const engine=new BABYLON.Engine(canvas,true);
+const scene=new BABYLON.Scene(engine);
+scene.clearColor=new BABYLON.Color4(0.015,0.04,0.09,1);
+const camera=new BABYLON.ArcRotateCamera(
+ "camera",-Math.PI/2,Math.PI/2.5,9,
+ BABYLON.Vector3.Zero(),scene
+);
+camera.attachControl(canvas,true);
+camera.lowerRadiusLimit=5;
+camera.upperRadiusLimit=14;
+const light=new BABYLON.HemisphericLight(
+ "light",new BABYLON.Vector3(0,1,0),scene
+);
+light.intensity=0.9;
+const floor=BABYLON.MeshBuilder.CreateGround(
+ "floor",{width:12,height:12},scene
+);
+const mat=new BABYLON.StandardMaterial("floorMat",scene);
+mat.diffuseColor=new BABYLON.Color3(0.02,0.08,0.16);
+mat.wireframe=true;
+floor.material=mat;
+const body=BABYLON.MeshBuilder.CreateCapsule(
+ "AIC character",{height:2,radius:0.5},scene
+);
+body.position.y=1;
+const blue=new BABYLON.StandardMaterial("blue",scene);
+blue.diffuseColor=new BABYLON.Color3(0.02,0.35,1);
+blue.emissiveColor=new BABYLON.Color3(0.01,0.12,0.5);
+body.material=blue;
+const head=BABYLON.MeshBuilder.CreateSphere(
+ "head",{diameter:0.75},scene
+);
+head.position.y=2.35;
+head.material=blue;
+scene.registerBeforeRender(()=>{
+ body.rotation.y+=0.006;
+ head.rotation.y+=0.006;
+});
+engine.runRenderLoop(()=>scene.render());
+window.addEventListener("resize",()=>engine.resize());
+</script>
+</body>
+</html>
