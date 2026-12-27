@@ -4,101 +4,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIC HACKED | Game</title>
+<title>AIC HACKED | Lobby V2</title>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#050912;color:white;
- font-family:Arial,sans-serif;overflow:hidden
+ margin:0;background:#030711;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden
 }
 header{
- padding:20px;display:flex;justify-content:space-between;
- border-bottom:1px solid #173d68
+ height:65px;padding:0 20px;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#070e1b;border-bottom:1px solid #174b83
 }
-.logo{font-size:23px;font-weight:900;color:#29aaff}
-.status{color:#42d9ff;font-size:12px}
-main{padding:22px}
-h1{font-size:34px;margin-bottom:5px}
-p{color:#9bb2cc}
-#game{
- width:100%;height:42vh;display:block;
- border:1px solid #168bff;border-radius:14px;
- background:#071426
+.logo{font-size:21px;font-weight:900;color:#36aaff}
+.online{font-size:11px;color:#5bdcff}
+main{max-width:1100px;margin:auto;padding:18px}
+.hero{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:clamp(27px,5vw,48px);margin:16px 0 5px}
+.subtitle{color:#91a9c5;font-size:14px}
+.tag{color:#e3bd58;font-size:11px;letter-spacing:3px}
+.stage{
+ position:relative;height:48vh;min-height:290px;
+ max-height:510px;margin-top:18px;
+ border:1px solid #168cff;border-radius:14px;
+ overflow:hidden;background:#071426;
+ box-shadow:0 0 25px #006aff33
 }
-nav{display:flex;gap:10px;margin-top:20px}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.stage-label{
+ position:absolute;top:14px;left:14px;
+ color:#8bcaff;font-size:10px;letter-spacing:2px;
+ pointer-events:none
+}
+.controls{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin-top:17px
+}
 button{
- flex:1;padding:16px 5px;border:1px solid #168bff;
- border-radius:9px;background:#0c2340;
- color:white;font-weight:bold;font-size:13px
+ border:1px solid #278dff;border-radius:9px;
+ background:#102747;color:white;padding:16px 5px;
+ font-weight:bold;font-size:13px
 }
+button:active{transform:scale(.97)}
 .play{
- width:100%;margin-top:18px;background:#087cff;
- border:0;font-size:19px;padding:19px
+ width:100%;margin-top:12px;padding:19px;
+ background:linear-gradient(100deg,#0878ff,#1744a5);
+ border:1px solid #69baff;font-size:19px;
+ letter-spacing:2px
 }
-footer{text-align:center;color:#647c9c;font-size:11px;margin-top:20px}
+.info{
+ margin-top:18px;padding:13px;border:1px solid #18395d;
+ border-radius:9px;background:#081426;
+ color:#91a9c5;font-size:12px
+}
+footer{text-align:center;color:#526984;font-size:10px;padding:22px}
+@media(min-width:700px){
+ .stage{height:55vh}
+ .controls button{font-size:16px}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">AIC // HACKED</div>
- <div class="status">● SYSTEM ONLINE</div>
+ <div class="online">● SYSTEM ONLINE</div>
 </header>
+
 <main>
- <h1>THE BATTLE BEGINS.</h1>
- <p>Welcome to the AIC battle experience.</p>
- <canvas id="game"></canvas>
- <nav>
-  <button onclick="notice('LOCKER')">LOCKER</button>
-  <button onclick="notice('QUESTS')">QUESTS</button>
-  <button onclick="notice('PROFILE')">PROFILE</button>
- </nav>
- <button class="play" onclick="notice('PLAY')">▶ PLAY</button>
- <footer>ACTUAL INTELLIGENCE CORPORATION © 2026</footer>
+ <div class="hero">
+  <div>
+   <div class="tag">ACTUAL INTELLIGENCE CORPORATION</div>
+   <h1>ENTER THE BATTLE.</h1>
+   <div class="subtitle">A new era of combat begins.</div>
+  </div>
+ </div>
+
+ <section class="stage">
+  <div class="stage-label">AIC CHARACTER SHOWCASE // V2</div>
+  <canvas id="game"></canvas>
+ </section>
+
+ <div class="controls">
+  <button onclick="showPanel('LOCKER')">LOCKER</button>
+  <button onclick="showPanel('QUESTS')">QUESTS</button>
+  <button onclick="showPanel('PROFILE')">PROFILE</button>
+ </div>
+
+ <button class="play" onclick="showPanel('PLAY')">▶ PLAY</button>
+
+ <div class="info" id="message">
+  AIC NETWORK // LOBBY READY
+ </div>
 </main>
+
+<footer>
+ ACTUAL INTELLIGENCE CORPORATION · AIC HACKED
+</footer>
+
 <script>
-function notice(name){
- alert(name+" — Coming in the next development stage.");
+function showPanel(name){
+ document.getElementById("message").textContent=
+ name+" // This feature is coming in a future development stage.";
 }
+
 const canvas=document.getElementById("game");
 const engine=new BABYLON.Engine(canvas,true);
 const scene=new BABYLON.Scene(engine);
-scene.clearColor=new BABYLON.Color4(0.015,0.04,0.09,1);
+scene.clearColor=new BABYLON.Color4(.008,.018,.045,1);
+
 const camera=new BABYLON.ArcRotateCamera(
- "camera",-Math.PI/2,Math.PI/2.5,9,
- BABYLON.Vector3.Zero(),scene
+ "camera",-Math.PI/2,1.18,10,
+ new BABYLON.Vector3(0,1.2,0),scene
 );
+camera.lowerRadiusLimit=8;
+camera.upperRadiusLimit=12;
+camera.lowerBetaLimit=.8;
+camera.upperBetaLimit=1.5;
 camera.attachControl(canvas,true);
-camera.lowerRadiusLimit=5;
-camera.upperRadiusLimit=14;
+
 const light=new BABYLON.HemisphericLight(
- "light",new BABYLON.Vector3(0,1,0),scene
+ "ambient",new BABYLON.Vector3(0,1,0),scene
 );
-light.intensity=0.9;
+light.intensity=.65;
+
+const blueLight=new BABYLON.PointLight(
+ "blueLight",new BABYLON.Vector3(3,4,-2),scene
+);
+blueLight.diffuse=new BABYLON.Color3(.05,.35,1);
+blueLight.intensity=65;
+
+const goldLight=new BABYLON.PointLight(
+ "goldLight",new BABYLON.Vector3(-3,3,2),scene
+);
+goldLight.diffuse=new BABYLON.Color3(1,.55,.12);
+goldLight.intensity=35;
+
+function material(name,color,emission){
+ const m=new BABYLON.StandardMaterial(name,scene);
+ m.diffuseColor=color;
+ m.emissiveColor=emission||BABYLON.Color3.Black();
+ return m;
+}
+
+const floorMat=material("floor",new BABYLON.Color3(.025,.055,.1));
+floorMat.specularColor=new BABYLON.Color3(.4,.5,.7);
+
 const floor=BABYLON.MeshBuilder.CreateGround(
- "floor",{width:12,height:12},scene
+ "hangar floor",{width:24,height:24},scene
 );
-const mat=new BABYLON.StandardMaterial("floorMat",scene);
-mat.diffuseColor=new BABYLON.Color3(0.02,0.08,0.16);
-mat.wireframe=true;
-floor.material=mat;
-const body=BABYLON.MeshBuilder.CreateCapsule(
- "AIC character",{height:2,radius:0.5},scene
+floor.material=floorMat;
+
+const glowMat=material(
+ "blue glow",new BABYLON.Color3(.02,.2,.8),
+ new BABYLON.Color3(.02,.25,.9)
 );
-body.position.y=1;
-const blue=new BABYLON.StandardMaterial("blue",scene);
-blue.diffuseColor=new BABYLON.Color3(0.02,0.35,1);
-blue.emissiveColor=new BABYLON.Color3(0.01,0.12,0.5);
-body.material=blue;
-const head=BABYLON.MeshBuilder.CreateSphere(
- "head",{diameter:0.75},scene
+
+for(let i=-10;i<=10;i+=2){
+ const line=BABYLON.MeshBuilder.CreateBox(
+ "floor line",{width:.025,height:.015,depth:22},scene
+ );
+ line.position.x=i;
+ line.position.y=.02;
+ line.material=glowMat;
+}
+
+const platform=BABYLON.MeshBuilder.CreateCylinder(
+ "showcase platform",{diameter:3.5,height:.18,tessellation:64},scene
 );
-head.position.y=2.35;
-head.material=blue;
+platform.position.y=.12;
+platform.material=glowMat;
+
+const dark=material("armor",new BABYLON.Color3(.025,.045,.08));
+const armor=material(
+ "AIC blue armor",new BABYLON.Color3(.015,.12,.65),
+ new BABYLON.Color3(.01,.06,.25)
+);
+const gold=material(
+ "gold details",new BABYLON.Color3(.8,.55,.12),
+ new BABYLON.Color3(.25,.12,.01)
+);
+const skin=material("face",new BABYLON.Color3(.65,.42,.3));
+
+const character=new BABYLON.TransformNode("AIC fighter",scene);
+
+function part(name,shape,position,scale,mat){
+ const mesh=shape();
+ mesh.name=name;
+ mesh.position=new BABYLON.Vector3(...position);
+ mesh.scaling=new BABYLON.Vector3(...scale);
+ mesh.material=mat;
+ mesh.parent=character;
+ return mesh;
+}
+
+part("torso",()=>BABYLON.MeshBuilder.CreateCapsule(
+ "torso",{height:1.35,radius:.38},scene
+),[0,1.55,0],[1,1,1],dark);
+
+part("chest armor",()=>BABYLON.MeshBuilder.CreateBox(
+ "chest",{width:.78,height:.7,depth:.2},scene
+),[0,1.72,-.32],[1,1,1],armor);
+
+part("head",()=>BABYLON.MeshBuilder.CreateSphere(
+ "head",{diameter:.65,segments:16},scene
+),[0,2.55,0],[1,1,1],skin);
+
+part("helmet",()=>BABYLON.MeshBuilder.CreateSphere(
+ "helmet",{diameter:.7,segments:16},scene
+),[0,2.76,0],[1,.5,1],dark);
+
+part("left shoulder",()=>BABYLON.MeshBuilder.CreateSphere(
+ "shoulder",{diameter:.48},scene
+),[-.52,1.95,0],[1,1,1],armor);
+
+part("right shoulder",()=>BABYLON.MeshBuilder.CreateSphere(
+ "shoulder",{diameter:.48},scene
+),[.52,1.95,0],[1,1,1],armor);
+
+part("left arm",()=>BABYLON.MeshBuilder.CreateCapsule(
+ "arm",{height:.9,radius:.17},scene
+),[-.58,1.38,0],[1,1,1],dark);
+
+part("right arm",()=>BABYLON.MeshBuilder.CreateCapsule(
+ "arm",{height:.9,radius:.17},scene
+),[.58,1.38,0],[1,1,1],dark);
+
+part("left leg",()=>BABYLON.MeshBuilder.CreateCapsule(
+ "leg",{height:1,radius:.19},scene
+),[-.22,.55,0],[1,1,1],dark);
+
+part("right leg",()=>BABYLON.MeshBuilder.CreateCapsule(
+ "leg",{height:1,radius:.19},scene
+),[.22,.55,0],[1,1,1],dark);
+
+const badge=part("AIC chest emblem",
+ ()=>BABYLON.MeshBuilder.CreateBox(
+ "emblem",{width:.22,height:.22,depth:.04},scene
+ ),[0,1.75,-.44],[1,1,1],gold);
+
+character.position.y=.22;
+
+const ringMat=material(
+ "gold ring",new BABYLON.Color3(.7,.45,.1),
+ new BABYLON.Color3(.35,.17,.02)
+);
+const ring=BABYLON.MeshBuilder.CreateTorus(
+ "gold platform ring",{diameter:4.1,thickness:.035},scene
+);
+ring.position.y=.08;
+ring.material=ringMat;
+
 scene.registerBeforeRender(()=>{
- body.rotation.y+=0.006;
- head.rotation.y+=0.006;
+ character.rotation.y+=.004;
+ platform.rotation.y+=.002;
+ ring.rotation.y-=.003;
 });
+
 engine.runRenderLoop(()=>scene.render());
 window.addEventListener("resize",()=>engine.resize());
 </script>
